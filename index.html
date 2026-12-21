@@ -62,6 +62,7 @@ button{font:inherit;color:inherit}
     <button class="btn" id="bNew" data-ia="newK" title="Neues Spiel (N)" aria-label="Neues Spiel"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="11" height="14" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v12"/></svg><span class="lb" data-i="new">Neues Spiel</span></button>
     <button class="btn" id="bUndo" data-ia="undoK" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="lb" data-i="undo">Rückgängig</span></button>
     <button class="btn" id="bHint" data-ia="hintK" title="Tipp (H)" aria-label="Tipp"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lb" data-i="hint">Tipp</span></button>
+    <button class="btn" id="bCheck" data-ia="checkK" title="Lösbarkeit prüfen (L)" aria-label="Lösbarkeit prüfen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg><span class="lb" data-i="check">Prüfen</span></button>
     <button class="btn" id="bOpt" data-ia="options" title="Optionen" aria-label="Optionen"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="lb" data-i="options">Optionen</span></button>
     <button class="btn" id="bFs" data-ia="fullscreen" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   </div>
@@ -178,6 +179,21 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<style>
+.spin{width:44px;height:44px;margin:4px auto 14px;border-radius:50%;border:4px solid rgba(233,196,106,.2);border-top-color:var(--gold);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#ckP{margin:0 0 20px;font-size:16px;line-height:1.5;max-width:44ch;margin-inline:auto}
+#ckIco svg{width:54px;height:54px;margin:0 auto 6px;display:block}
+</style>
+<div class="modal" id="mCk" role="dialog" aria-live="polite" data-ia="checkK" aria-label="Lösbarkeit prüfen">
+  <div class="pn">
+    <div id="ckIco"></div>
+    <h3 id="ckH"></h3>
+    <p id="ckP"></p>
+    <div class="acts" id="ckA"></div>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 
 <div id="rot">
@@ -196,7 +212,7 @@ const T=$('table'),FX=$('fx'),FX2=$('fx2'),c1=FX.getContext('2d'),c2=FX2.getCont
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Sprachen ---------- */
 const I18N={
- de:{title:'Solitär',time:'Zeit',moves:'Züge',score:'Punkte',bonus:'Zeitbonus',new:'Neues Spiel',newK:'Neues Spiel (N)',undo:'Rückgängig',undoK:'Rückgängig (Strg+Z)',hint:'Tipp',hintK:'Tipp (H)',options:'Optionen',fullscreen:'Vollbild',tableL:'Spieltisch',
+ de:{title:'Solitär',time:'Zeit',moves:'Züge',score:'Punkte',bonus:'Zeitbonus',new:'Neues Spiel',newK:'Neues Spiel (N)',undo:'Rückgängig',undoK:'Rückgängig (Strg+Z)',hint:'Tipp',hintK:'Tipp (H)',check:'Prüfen',checkK:'Lösbarkeit prüfen (L)',ckBusyH:'Wird geprüft …',ckBusyP:'Alle Möglichkeiten dieser Runde werden durchgespielt.',ckWinH:'Noch zu schaffen',ckWinP:'Es gibt noch einen Weg, alle Karten abzulegen. Die Prüfung kennt dabei auch die verdeckten Karten.',ckLoseH:'Nicht mehr zu schaffen',ckLoseP:'Egal wie du weiterspielst: Diese Runde lässt sich nicht mehr gewinnen. Mit Rückgängig kannst du Züge zurücknehmen und es anders versuchen.',ckUnkH:'Kein Weg gefunden',ckUnkP:'In der verfügbaren Zeit hat die Prüfung keinen Weg zum Sieg gefunden. Wahrscheinlich ist die Runde nicht mehr zu schaffen, sicher ist das aber nicht.',cancel:'Abbrechen',options:'Optionen',fullscreen:'Vollbild',tableL:'Spieltisch',
   won:'Gewonnen!',look:'Tisch ansehen',lang:'Sprache',draw:'Karten ziehen',draw1:'1 Karte',draw3:'3 Karten',back:'Rückseite',b0:'Bordeaux',b1:'Nachtblau',b2:'Anthrazit',sound:'Ton',on:'An',off:'Aus',
   stats:'Statistik',reset:'Statistik löschen',done:'Fertig',newQ:'Neues Spiel?',newTxt:'Das laufende Spiel wird aufgegeben und neu gemischt.',keep:'Weiterspielen',shuffle:'Neu mischen',
   rotH:'Bitte quer halten',rotP:'Solitär ist fürs Querformat gestaltet.',rotOk:'Trotzdem hochkant spielen',
@@ -206,7 +222,7 @@ const I18N={
   recBoth:'Neue Bestzeit und neuer Punkterekord',recT:'Neue Bestzeit',recS:'Neuer Punkterekord',
   RK:['','A','2','3','4','5','6','7','8','9','10','B','D','K'],RL:['','Ass','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun','Zehn','Bube','Dame','König'],SN:['Pik','Herz','Karo','Kreuz'],
   desc:'Klondike-Solitär mit französischem Blatt'},
- en:{title:'Solitaire',time:'Time',moves:'Moves',score:'Score',bonus:'Time bonus',new:'New game',newK:'New game (N)',undo:'Undo',undoK:'Undo (Ctrl+Z)',hint:'Hint',hintK:'Hint (H)',options:'Options',fullscreen:'Fullscreen',tableL:'Card table',
+ en:{title:'Solitaire',time:'Time',moves:'Moves',score:'Score',bonus:'Time bonus',new:'New game',newK:'New game (N)',undo:'Undo',undoK:'Undo (Ctrl+Z)',hint:'Hint',hintK:'Hint (H)',check:'Check',checkK:'Check if winnable (L)',ckBusyH:'Checking …',ckBusyP:'Playing through every possibility in this game.',ckWinH:'Still winnable',ckWinP:'There is still a way to play out all cards. The check also takes the face-down cards into account.',ckLoseH:'No longer winnable',ckLoseP:'Whatever you do next, this game can no longer be won. Use Undo to take back moves and try a different route.',ckUnkH:'No way found',ckUnkP:'The check found no way to win in the time available. The game is probably lost, but that is not certain.',cancel:'Cancel',options:'Options',fullscreen:'Fullscreen',tableL:'Card table',
   won:'You won!',look:'View table',lang:'Language',draw:'Draw',draw1:'1 card',draw3:'3 cards',back:'Card back',b0:'Burgundy',b1:'Navy',b2:'Charcoal',sound:'Sound',on:'On',off:'Off',
   stats:'Statistics',reset:'Reset statistics',done:'Done',newQ:'New game?',newTxt:'The current game will be abandoned and the cards reshuffled.',keep:'Keep playing',shuffle:'Shuffle',
   rotH:'Please turn your device',rotP:'Solitaire is designed for landscape.',rotOk:'Play in portrait anyway',
@@ -756,11 +772,55 @@ function stopFX(){
   $('win').classList.remove('show');$('dimW').classList.remove('show');
 }
 
+/* ---------- Lösbarkeit prüfen (Löser in solver.js, läuft als Web Worker) ---------- */
+let solver=null,ckId=0,ckRun=false;
+function gameForSolver(){
+  const f=[0,0,0,0];
+  for(let i=0;i<4;i++){const a=P['f'+i];if(a.length)f[cards[a[0]].s]=a.length}
+  const t=[],d=[];
+  for(let i=0;i<7;i++){const a=P['t'+i];t.push(a.slice());d.push(a.filter(id=>!cards[id].up).length)}
+  return{t,d,f,stock:P.stock.slice(),waste:P.waste.slice(),draw:st.draw};
+}
+function loadSolverScript(){return self.KlondikeSolver?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='solver.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const ICK={win:'<svg viewBox="0 0 24 24" fill="none" stroke="#7fe3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.4 2.9 2.9 5.6-6"/></svg>',
+ lose:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff8a80" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="m9 9 6 6m0-6-6 6"/></svg>',
+ unknown:'<svg viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8h.01"/></svg>'};
+function showCheck(r){
+  const m={busy:['ckBusyH','ckBusyP'],win:['ckWinH','ckWinP'],lose:['ckLoseH','ckLoseP'],unknown:['ckUnkH','ckUnkP']}[r];
+  $('ckIco').innerHTML=r==='busy'?'<div class="spin"></div>':ICK[r];
+  $('ckH').textContent=t(m[0]);$('ckP').textContent=t(m[1]);
+  const A=$('ckA');A.innerHTML='';
+  const btn=(cls,txt,fn)=>{const b=document.createElement('button');b.className=cls;b.textContent=t(txt);b.onclick=fn;A.appendChild(b);return b};
+  if(r==='busy')btn('ghost','cancel',closeM);
+  else if(r==='win')btn('cta','keep',closeM).focus();
+  else{
+    if(hist.length)btn('ghost','undo',()=>{closeM();undo()});
+    btn('ghost','keep',closeM);
+    btn('cta','shuffle',()=>{closeM();newGame()});
+  }
+  if(r!=='busy')snd(r==='win'?'hint':'no');
+  openM('mCk');
+}
+function checkSolvable(){
+  if(busy||st.won)return;
+  const id=++ckId,game=gameForSolver();
+  showCheck('busy');
+  const done=r=>{if(id!==ckId||!$('mCk').classList.contains('show'))return;ckRun=false;showCheck(r&&r.result||'unknown')};
+  const fallback=()=>loadSolverScript().then(()=>setTimeout(()=>done(self.KlondikeSolver.solve(game,{maxMs:3000,limit:120000,liteLimit:80000})),60)).catch(()=>done(null));
+  if(ckRun&&solver){solver.terminate();solver=null}
+  if(solver===null){try{solver=new Worker('solver.js')}catch{solver=false}}
+  if(!solver){fallback();return}
+  ckRun=true;
+  solver.onmessage=e=>{if(e.data.id===id)done(e.data)};
+  solver.onerror=e=>{e.preventDefault&&e.preventDefault();solver=false;ckRun=false;if(id===ckId)fallback()};
+  solver.postMessage({id,game,opts:{maxMs:8000}});
+}
+
 /* ---------- UI ---------- */
 let toastT=0;
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
 function openM(id){$(id).classList.add('show')}
-function closeM(){document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))}
+function closeM(){ckId++;document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))}
 function askNew(){if(st.started&&!st.won){openM('mCf');setTimeout(()=>$('cfYes').focus(),50)}else newGame()}
 function syncSeg(){document.querySelectorAll('.seg').forEach(s=>{const g=s.dataset.g,v=g==='sound'?(opt.sound?'1':'0'):g==='lang'?LANG:String(opt[g]);s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))})}
 function statGrid(){const q=stats.played?Math.round(stats.wins/stats.played*100):0;$('stGrid').innerHTML=[[t('played'),stats.played],[t('wins'),stats.wins],[t('rate'),q+' %'],[t('best'),stats.bestTime?fmt(stats.bestTime):'–']].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}
@@ -790,7 +850,7 @@ function init(){
     T.appendChild(el);c.el=el;c.in=el.firstChild;cards.push(c);
   }
   $('stars').innerHTML=[0,1,2].map(()=>`<svg viewBox="0 0 50 50"><path d="${star(25,26,24,10.5,5)}" fill="url(#sg)" stroke="#8a5d14" stroke-width="1.2" stroke-linejoin="round"/></svg>`).join('');
-  $('bNew').onclick=askNew;$('bUndo').onclick=undo;$('bHint').onclick=hint;
+  $('bNew').onclick=askNew;$('bUndo').onclick=undo;$('bHint').onclick=hint;$('bCheck').onclick=checkSolvable;
   $('bOpt').onclick=()=>{syncSeg();statGrid();openM('mOpt')};
   $('optClose').onclick=closeM;
   $('stReset').onclick=()=>{stats={played:st.started&&!st.won?1:0,wins:0,bestTime:0,bestScore:0};LS.set('solitaer.stats',stats);statGrid();toast(t('statsGone'))};
@@ -816,7 +876,7 @@ function init(){
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(k==='escape'){closeM();return}
     if(document.querySelector('.modal.show'))return;
-    if(k==='n')askNew();else if(k==='h')hint();else if(k==='u'||k==='backspace')undo();
+    if(k==='n')askNew();else if(k==='h')hint();else if(k==='l')checkSolvable();else if(k==='u'||k==='backspace')undo();
     else if(k===' '||k==='d'){if(e.target.tagName!=='BUTTON'){e.preventDefault();drawStock()}}
   });
   new ResizeObserver(()=>{

@@ -1,10 +1,11 @@
 /* Service Worker: macht Solitaire offline spielbar.
    Bei jeder Änderung an den Dateien VERSION erhöhen, damit Geräte die neue Fassung laden. */
-const VERSION = 'solitaire-v2';
+const VERSION = 'solitaire-v3';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'solver.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/maskable-512.png',
