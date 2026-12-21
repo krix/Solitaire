@@ -268,14 +268,13 @@ function faceSVG(c,inl){
   let mid='';
   if(c.r===1){
     const z=c.s===0?124:86;
-    mid=(c.s===0?`<ellipse cx="125" cy="175" rx="76" ry="98" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray=".1 7" stroke-linecap="round"/>`:'')+`<use href="#S${c.s}" x="${125-z/2}" y="${175-z/2}" width="${z}" height="${z}"/>`;
+    mid=`<use href="#S${c.s}" x="${125-z/2}" y="${175-z/2}" width="${z}" height="${z}"/>`;
   }else if(c.r<=10){
     mid=PIPS[c.r].map(([x,y])=>`<use href="#S${c.s}" x="${x-23}" y="${y-23}" width="46" height="46"${y>C?` transform="rotate(180 ${x} ${y})"`:''}/>`).join('');
   }else{
     const src=COURT[c.r-11]+'SHDC'[c.s]+'.webp',href=(inl&&IMG&&IMG[src])||'img/'+src;
-    const pip=`<circle cx="69" cy="62" r="14" fill="#fbf4e0" stroke="${G}" stroke-width="1.6"/><use href="#S${c.s}" x="59" y="52" width="20" height="20"/>`;
     mid=`<rect x="46" y="42" width="158" height="266" rx="5" fill="#fbf4e0" style="stroke:var(--r1)" stroke-width="2.5"/>
-<g clip-path="url(#fr)"><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice"/><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice" transform="rotate(180 125 175)"/>${pip}<g transform="rotate(180 125 175)">${pip}</g></g>
+<g clip-path="url(#fr)"><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice"/><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice" transform="rotate(180 125 175)"/></g>
 <path d="M50 175H200" stroke="${G}" stroke-width="2"/><rect x="50" y="46" width="150" height="258" rx="2" fill="none" stroke="${G}" stroke-width="1.6"/>`;
   }
   return `<svg viewBox="0 0 250 350" style="--r1:${r1};--r2:${r2}"><rect x="1" y="1" width="248" height="348" rx="16" fill="url(#pp)" stroke="#b9b2a0" stroke-width="1.5"/><g fill="${col}" font-family="'Playfair Display',Georgia,serif" font-weight="700">${idx}<g transform="rotate(180 125 175)">${idx}</g>${mid}</g></svg>`;
