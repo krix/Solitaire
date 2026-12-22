@@ -319,7 +319,7 @@ function faceSVG(c,inl){
 /* ---------- Zustand ---------- */
 let cards=[],slotEl={},SL={},P={},hist=[],cw=80,ch=112,Hgt=600,padB=10,fanD=[20,0],lastW=0,lastH=0;
 let st={draw:1,moves:0,score:0,time:0,started:false,won:false,bonus:0};
-let opt={draw:1,back:0,sound:true,solv:1,big:0};
+let opt={draw:1,back:0,sound:true,solv:1,big:1};
 let stats={played:0,wins:0,bestTime:0,bestScore:0};
 let drag=null,busy=false,auto=false,zT=0;
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -905,7 +905,9 @@ function redeal(){if(st.started||st.won)toast(t('nextGame'));else if(!busy)newGa
 let redo=false;
 function init(){
   $('defs').innerHTML=DEFS;
-  opt=Object.assign(opt,LS.get('solitaer.opt')||{});
+  const so=LS.get('solitaer.opt')||{};
+  if(!so.v)delete so.big; /* ältere Speicherstände: neue Voreinstellung „Große Kartenwerte: An“ übernehmen */
+  opt=Object.assign(opt,so,{v:2});
   if(!opt.lang)opt.lang=/^de\b/i.test(navigator.language||'')?'de':'en';
   if(opt.draw!==3)opt.draw=1;
   stats=Object.assign(stats,LS.get('solitaer.stats')||{});
