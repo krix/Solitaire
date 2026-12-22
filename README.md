@@ -8,10 +8,12 @@ Klondike-Solitär mit französischem Blatt als installierbare Web-App (PWA): gr�
 
 - **Ziehen** oder **Antippen**: Eine angetippte Karte springt an den besten passenden Platz, ein Ass zum Beispiel direkt auf die Ablage.
 - **Rückgängig**, **Tipp**, **Neues Spiel**, Ziehen von **1 oder 3 Karten**.
-- Sind alle Karten aufgedeckt, legt das Spiel den Rest automatisch ab.
+- Liegen in den Spalten alle Karten offen, legt das Spiel den Rest automatisch ab (bei 3 Karten erst, wenn auch der Ziehstapel leer ist).
+- **Tipp** (`H`) zeigt den nächsten Zug auf einem Weg zum Sieg. Ist die Runde verloren, sagt er das.
 - **Prüfen** (`L`): spielt im Hintergrund alle Möglichkeiten der aktuellen Runde durch, auch mit den verdeckten Karten, und meldet „noch zu schaffen“, „nicht mehr zu schaffen“ oder, wenn die Suche zu groß wird, „kein Weg gefunden“.
 - Tastatur: `N` neues Spiel, `H` Tipp, `L` prüfen, `Leertaste` ziehen, `Strg+Z` rückgängig.
-- Optionen: Sprache (Deutsch/English), Kartenrückseite, Ton, Statistik.
+- Optionen: 1 oder 3 Karten ziehen, **nur lösbare Spiele** (Voreinstellung: Ja), große Kartenwerte, Kartenrückseite, Ton, Sprache (Deutsch/English), Statistik.
+- Die Uhr steht, solange ein Fenster offen ist.
 
 Punkte wie im klassischen Windows-Solitär: Ablage → Spalte +5, auf die Ablagestapel +10, Karte aufdecken +5, Ablagestapel → Spalte −15, Stapel neu durchgehen −100 (nur bei „1 Karte“), Zeitbonus 700 000 / Sekunden.
 
@@ -32,7 +34,7 @@ Lokal testen: `python3 -m http.server` im Projektordner, dann `http://localhost:
 |---|---|
 | `index.html` | Das komplette Spiel: Layout, Kartengrafik (SVG), Logik, Effekte, Klänge (Web Audio) |
 | `manifest.webmanifest` | App-Name, Icons, Vollbild, Querformat |
-| `solver.js` | Klondike-Löser für „Prüfen“ (läuft als Web Worker, blockiert das Spiel nicht) |
+| `solver.js` | Klondike-Löser für „Prüfen“, „Tipp“ und lösbare Spiele (läuft als Web Worker, blockiert das Spiel nicht) |
 | `sw.js` | Service Worker: speichert alle Dateien für den Offline-Betrieb |
 | `img/` | Porträts der Bildkarten (König, Dame, Bube je Farbe) |
 | `fonts/` | Playfair Display und DM Sans, lokal eingebunden |

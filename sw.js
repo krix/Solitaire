@@ -1,6 +1,6 @@
 /* Service Worker: macht Solitaire offline spielbar.
    Bei jeder Änderung an den Dateien VERSION erhöhen, damit Geräte die neue Fassung laden. */
-const VERSION = 'solitaire-v3';
+const VERSION = 'solitaire-v4';
 const ASSETS = [
   './',
   'index.html',
@@ -18,7 +18,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

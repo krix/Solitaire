@@ -158,16 +158,36 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<style>
+#mOpt .pn{width:min(860px,96vw);padding:0 26px 20px;text-align:left}
+#mOpt header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -26px;padding:14px 26px 10px;background:#103f27}
+#mOpt h3{margin:0}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+#mOpt .seg{flex-wrap:nowrap;flex:none}
+.sw button{padding:0 9px}
+.sw i{display:block;width:26px;height:34px;border-radius:4px;border:2px solid #fbf8f1;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.sth{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#mOpt h4{margin:0}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:#f4efe2;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#mOpt .wg{margin:2px 0 0;text-align:center}
+@media(max-width:600px){.og{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:440px){#mOpt .pn{padding:0 20px 12px}#mOpt header{margin:0 -20px;padding:8px 20px 4px}#mOpt h3{font-size:26px}#mOpt .row{padding:5px 0;font-size:15px}.og{column-gap:22px}.sth{margin-top:2px}#mOpt .wg div{padding:5px 4px}#mOpt .seg button{padding:0 11px}#mOpt .sw button{padding:0 8px}}
+.btn.work svg{animation:wk .8s ease-in-out infinite alternate}
+@keyframes wk{to{opacity:.25}}
+</style>
 <div class="modal" id="mOpt" role="dialog" data-ia="options" aria-label="Optionen">
   <div class="pn">
-    <h3 data-i="options">Optionen</h3>
-    <div class="row"><span data-i="lang">Sprache</span><div class="seg" data-g="lang"><button data-v="de" lang="de">Deutsch</button><button data-v="en" lang="en">English</button></div></div>
-    <div class="row"><span data-i="draw">Karten ziehen</span><div class="seg" data-g="draw"><button data-v="1" data-i="draw1">1 Karte</button><button data-v="3" data-i="draw3">3 Karten</button></div></div>
-    <div class="row"><span data-i="back">Rückseite</span><div class="seg" data-g="back"><button data-v="0" data-i="b0">Bordeaux</button><button data-v="1" data-i="b1">Nachtblau</button><button data-v="2" data-i="b2">Anthrazit</button></div></div>
-    <div class="row"><span data-i="sound">Ton</span><div class="seg" data-g="sound"><button data-v="1" data-i="on">An</button><button data-v="0" data-i="off">Aus</button></div></div>
-    <h4 data-i="stats">Statistik</h4>
+    <header><h3 data-i="options">Optionen</h3><button class="cta" id="optClose" data-i="done">Fertig</button></header>
+    <div class="og">
+      <div class="row"><span data-i="draw">Karten ziehen</span><div class="seg" data-g="draw"><button data-v="1" data-i="draw1">1 Karte</button><button data-v="3" data-i="draw3">3 Karten</button></div></div>
+      <div class="row"><span data-i="solv">Nur lösbare Spiele</span><div class="seg" data-g="solv"><button data-v="1" data-i="yes">Ja</button><button data-v="0" data-i="no">Nein</button></div></div>
+      <div class="row"><span data-i="big">Große Kartenwerte</span><div class="seg" data-g="big"><button data-v="1" data-i="on">An</button><button data-v="0" data-i="off">Aus</button></div></div>
+      <div class="row"><span data-i="back">Rückseite</span><div class="seg sw" data-g="back"><button data-v="0" data-ia="b0"><i style="background:#8e1b2c"></i></button><button data-v="1" data-ia="b1"><i style="background:#1d3a73"></i></button><button data-v="2" data-ia="b2"><i style="background:#26292f"></i></button></div></div>
+      <div class="row"><span data-i="sound">Ton</span><div class="seg" data-g="sound"><button data-v="1" data-i="on">An</button><button data-v="0" data-i="off">Aus</button></div></div>
+      <div class="row"><span data-i="lang">Sprache</span><div class="seg" data-g="lang"><button data-v="de" lang="de">Deutsch</button><button data-v="en" lang="en">English</button></div></div>
+    </div>
+    <div class="sth"><h4 data-i="stats">Statistik</h4><button class="lnk" id="stReset" data-i="reset">Statistik löschen</button></div>
     <div class="wg" id="stGrid"></div>
-    <div class="acts"><button class="ghost" id="stReset" data-i="reset">Statistik löschen</button><button class="cta" id="optClose" data-i="done">Fertig</button></div>
   </div>
 </div>
 
@@ -217,7 +237,7 @@ const I18N={
   stats:'Statistik',reset:'Statistik löschen',done:'Fertig',newQ:'Neues Spiel?',newTxt:'Das laufende Spiel wird aufgegeben und neu gemischt.',keep:'Weiterspielen',shuffle:'Neu mischen',
   rotH:'Bitte quer halten',rotP:'Solitär ist fürs Querformat gestaltet.',rotOk:'Trotzdem hochkant spielen',
   played:'Gespielt',wins:'Gewonnen',rate:'Quote',best:'Bestzeit',noMoves:'Keine Züge mehr – Rückgängig oder neu mischen.',auto:'Alles aufgedeckt – wird automatisch abgelegt …',
-  nextGame:'Gilt ab dem nächsten Spiel',statsGone:'Statistik gelöscht',noFs:'Vollbild ist hier nicht verfügbar',
+  nextGame:'Gilt ab dem nächsten Spiel',solv:'Nur lösbare Spiele',big:'Große Kartenwerte',yes:'Ja',no:'Nein',dealing:'Suche ein lösbares Spiel …',noDeal:'Kein geprüftes Spiel gefunden – zufällig gemischt.',hintLost:'Nicht mehr zu schaffen – nimm Züge zurück.',hintMaybe:'Kein sicherer Weg gefunden – das ist nur ein möglicher Zug.',statsGone:'Statistik gelöscht',noFs:'Vollbild ist hier nicht verfügbar',
   sub:['','Geschafft – alle 52 Karten abgelegt.','Stark gespielt – alle 52 Karten abgelegt.','Meisterhaft – alle 52 Karten abgelegt.'],
   recBoth:'Neue Bestzeit und neuer Punkterekord',recT:'Neue Bestzeit',recS:'Neuer Punkterekord',
   RK:['','A','2','3','4','5','6','7','8','9','10','B','D','K'],RL:['','Ass','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun','Zehn','Bube','Dame','König'],SN:['Pik','Herz','Karo','Kreuz'],
@@ -227,7 +247,7 @@ const I18N={
   stats:'Statistics',reset:'Reset statistics',done:'Done',newQ:'New game?',newTxt:'The current game will be abandoned and the cards reshuffled.',keep:'Keep playing',shuffle:'Shuffle',
   rotH:'Please turn your device',rotP:'Solitaire is designed for landscape.',rotOk:'Play in portrait anyway',
   played:'Played',wins:'Won',rate:'Win rate',best:'Best time',noMoves:'No moves left – undo or start a new game.',auto:'All cards revealed – finishing automatically …',
-  nextGame:'Applies from the next game',statsGone:'Statistics reset',noFs:'Fullscreen is not available here',
+  nextGame:'Applies from the next game',solv:'Winnable games only',big:'Large card values',yes:'Yes',no:'No',dealing:'Finding a winnable game …',noDeal:'No verified deal found – shuffled at random.',hintLost:'No longer winnable – take back some moves.',hintMaybe:'No sure way found – this is just a possible move.',statsGone:'Statistics reset',noFs:'Fullscreen is not available here',
   sub:['','Done – all 52 cards played.','Well played – all 52 cards played.','Masterful – all 52 cards played.'],
   recBoth:'New best time and new high score',recT:'New best time',recS:'New high score',
   RK:['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],RL:['','Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'],SN:['Spades','Hearts','Diamonds','Clubs'],
@@ -280,7 +300,7 @@ function faceSVG(c,inl){
   const col=red(c.s)?'#c0142c':'#16161a';
   const r1=red(c.s)?'#c8102e':'#1f418c',r2=red(c.s)?'#1f418c':'#c8102e';
   const ten=c.r===10;
-  const idx=`<text x="29" y="54" text-anchor="middle" font-size="${ten?40:46}"${ten?' textLength="38" lengthAdjust="spacingAndGlyphs"':''}>${RK()[c.r]}</text><use href="#S${c.s}" x="15" y="64" width="28" height="28"/>`;
+  const idx=opt.big?`<text x="11" y="62" style="font-variant-numeric:lining-nums" font-size="68"${ten?' textLength="60" lengthAdjust="spacingAndGlyphs"':''}>${RK()[c.r]}</text><use href="#S${c.s}" x="${ten?78:68}" y="16" width="44" height="44"/>`:`<text x="29" y="54" text-anchor="middle" font-size="${ten?40:46}"${ten?' textLength="38" lengthAdjust="spacingAndGlyphs"':''}>${RK()[c.r]}</text><use href="#S${c.s}" x="15" y="64" width="28" height="28"/>`;
   let mid='';
   if(c.r===1){
     const z=c.s===0?124:86;
@@ -293,13 +313,13 @@ function faceSVG(c,inl){
 <g clip-path="url(#fr)"><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice"/><image href="${href}" x="50" y="46" width="150" height="129.5" preserveAspectRatio="xMidYMid slice" transform="rotate(180 125 175)"/></g>
 <path d="M50 175H200" stroke="${G}" stroke-width="2"/><rect x="50" y="46" width="150" height="258" rx="2" fill="none" stroke="${G}" stroke-width="1.6"/>`;
   }
-  return `<svg viewBox="0 0 250 350" style="--r1:${r1};--r2:${r2}"><rect x="1" y="1" width="248" height="348" rx="16" fill="url(#pp)" stroke="#b9b2a0" stroke-width="1.5"/><g fill="${col}" font-family="'Playfair Display',Georgia,serif" font-weight="700">${idx}<g transform="rotate(180 125 175)">${idx}</g>${mid}</g></svg>`;
+  return `<svg viewBox="0 0 250 350" style="--r1:${r1};--r2:${r2}"><rect x="1" y="1" width="248" height="348" rx="16" fill="url(#pp)" stroke="#b9b2a0" stroke-width="1.5"/><g fill="${col}" font-family="'Playfair Display',Georgia,serif" font-weight="700">${idx}<g transform="rotate(180 125 175)">${idx}</g>${opt.big?`<g transform="translate(125 175) scale(${c.r>10?.8:c.r>1?.7:1}) translate(-125 -175)">${mid}</g>`:mid}</g></svg>`;
 }
 
 /* ---------- Zustand ---------- */
 let cards=[],slotEl={},SL={},P={},hist=[],cw=80,ch=112,Hgt=600,padB=10,fanD=[20,0],lastW=0,lastH=0;
 let st={draw:1,moves:0,score:0,time:0,started:false,won:false,bonus:0};
-let opt={draw:1,back:0,sound:true};
+let opt={draw:1,back:0,sound:true,solv:1,big:0};
 let stats={played:0,wins:0,bestTime:0,bestScore:0};
 let drag=null,busy=false,auto=false,zT=0;
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -328,7 +348,7 @@ function geom(){
     S.stock=[x0,top];S.waste=[x0,top+ch+gx];
     for(let i=0;i<7;i++)S['t'+i]=[tx+i*(cw+gx),top];
     S.f0=[fx,top];S.f1=[fx+cw+gx,top];S.f2=[fx,top+ch+gx];S.f3=[fx+cw+gx,top+ch+gx];
-    fanD=[0,ch*.17];
+    fanD=[0,ch*(opt.big?.2:.17)];
   }
   SL=S;Hgt=H;padB=pad;
   for(const k of KEYS)slotEl[k].style.transform=`translate(${S[k][0]}px,${S[k][1]}px)`;
@@ -450,7 +470,7 @@ function save(){LS.set('solitaer.game',ser())}
 function tablePt(k){const r=T.getBoundingClientRect(),a=P[k],c=a.length?cards[a[a.length-1]]:null;return[r.left+(c?c.x:SL[k][0])+cw/2,r.top+(c?c.y:SL[k][1])+ch/2]}
 
 function move(from,ids,to){
-  pushHist();
+  if(!auto)pushHist(); /* automatisches Ablegen zählt als ein Schritt zum Zurücknehmen */
   P[from].splice(P[from].length-ids.length,ids.length);
   P[to].push(...ids);
   const now=performance.now();
@@ -520,34 +540,70 @@ function findHint(){
   if(P.stock.length||P.waste.length)return{k:'stock'};
   return null;
 }
-function hint(){
-  if(busy||st.won)return;
-  const h=findHint();
-  if(!h){toast(t('noMoves'));snd('no');return}
+function showHint(a){
   const els=[];
-  if(h.k==='stock')els.push(P.stock.length?cards[P.stock[P.stock.length-1]].el:slotEl.stock);
-  else{h.ids.forEach(id=>els.push(cards[id].el));const a=P[h.to];els.push(a.length?cards[a[a.length-1]].el:slotEl[h.to])}
-  els.forEach(e=>e.classList.add('hint'));setTimeout(()=>els.forEach(e=>e.classList.remove('hint')),1400);
+  if(a.from==='stock')els.push(P.stock.length?cards[P.stock[P.stock.length-1]].el:slotEl.stock);
+  else{
+    let to=a.to;
+    if(to==='f'){const s=cards[a.ids[0]].s,F=['f0','f1','f2','f3'];to=F.find(k=>P[k].length&&cards[P[k][0]].s===s)||F.find(k=>!P[k].length)}
+    a.ids.forEach(id=>els.push(cards[id].el));const b=P[to];els.push(b.length?cards[b[b.length-1]].el:slotEl[to]);
+  }
+  els.forEach(e=>e.classList.add('hint'));setTimeout(()=>els.forEach(e=>e.classList.remove('hint')),1600);
   snd('hint');
 }
+/* Der Tipp folgt dem Lösungsweg. Solange man ihm folgt, muss nicht neu gerechnet werden. */
+let plan=null,hintRun=false;
+const posKey=()=>{const g=gameForSolver();return JSON.stringify([g.t,g.d,g.f,g.stock,g.waste])};
+const setPlan=r=>{plan=r&&r.steps?new Map(r.steps):null};
+async function hint(){
+  if(busy||st.won||hintRun)return;
+  const key=posKey();
+  if(plan&&plan.has(key)){showHint(plan.get(key));return}
+  if(!findHint()){toast(t('noMoves'));snd('no');return}
+  hintRun=true;$('bHint').classList.add('work');
+  const r=await ask({game:gameForSolver(),opts:{maxMs:4000}});
+  hintRun=false;$('bHint').classList.remove('work');
+  if(!r||busy||st.won||key!==posKey())return;
+  if(r.steps){setPlan(r);showHint(plan.get(key))}
+  else if(r.result==='lose'){toast(t('hintLost'));snd('no')}
+  else{const h=findHint();toast(t('hintMaybe'));showHint(h.k==='stock'?{from:'stock'}:{from:h.k,ids:h.ids,to:h.to})}
+}
+/* Alles in den Spalten offen: Rest von selbst ablegen. Bei 1 Karte ist dann auch jede Karte
+   im Ziehstapel erreichbar, der Sieg also sicher; bei 3 Karten muss der Ziehstapel leer sein. */
 function maybeAuto(){
-  if(auto||st.won||P.stock.length||P.waste.length)return;
+  if(auto||st.won||(st.draw===3&&(P.stock.length||P.waste.length)))return;
   for(let i=0;i<7;i++)for(const id of P['t'+i])if(!cards[id].up)return;
-  auto=true;busy=true;toast(t('auto'));
+  auto=true;busy=true;hud();toast(t('auto'));
   const step=()=>{
     if(!auto)return;
     let best=null;
-    for(let i=0;i<7;i++){const a=P['t'+i];if(!a.length)continue;const id=a[a.length-1];for(let f=0;f<4;f++)if(canDrop([id],'f'+f)){if(!best||cards[id].r<cards[best[0]].r)best=[id,'t'+i,'f'+f];break}}
+    const look=(id,k)=>{for(let f=0;f<4;f++)if(canDrop([id],'f'+f)){if(!best||cards[id].r<cards[best[0]].r)best=[id,k,'f'+f];return}};
+    for(let i=0;i<7;i++){const a=P['t'+i];if(a.length)look(a[a.length-1],'t'+i)}
+    for(const k of['waste','stock'])for(const id of P[k])look(id,k);
     if(!best){auto=false;busy=false;hud();return}
-    move(best[1],[best[0]],best[2]);
+    let[id,k,f]=best;
+    if(k==='waste'||k==='stock'){P[k].splice(P[k].indexOf(id),1);P.waste.push(id);cards[id].k=k='waste';cards[id].up=true}
+    move(k,[id],f);
     if(!st.won)setTimeout(step,125);else auto=false;
   };
   setTimeout(step,420);
 }
-function newGame(){
-  stopFX();auto=false;
-  const ids=[...Array(52).keys()];
-  for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+let dealing=false;
+async function newGame(){
+  if(dealing)return;
+  stopFX();auto=false;plan=null;let ids=null;
+  if(opt.solv){
+    dealing=busy=true;
+    if(!P.stock){P={};KEYS.forEach(k=>P[k]=[]);P.stock=cards.map(c=>c.id);geom();render()} /* allererster Start: Stapel liegt bereit */
+    hud();
+    const tm=setTimeout(()=>toast(t('dealing')),500),r=await ask({kind:'deal',draw:opt.draw,opts:{maxMs:8000}});
+    clearTimeout(tm);dealing=false;
+    if(r&&r.ids){ids=r.ids;setPlan(r)}else toast(t('noDeal'));
+  }
+  if(!ids){
+    ids=[...Array(52).keys()];
+    for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  }
   P={};KEYS.forEach(k=>P[k]=[]);
   let n=0;const order=[];
   for(let r=0;r<7;r++)for(let c=r;c<7;c++){const id=ids[n++];P['t'+c].push(id);cards[id].up=c===r;order.push(id)}
@@ -562,7 +618,7 @@ function newGame(){
   order.forEach((id,i)=>{const c=cards[id];c.el.style.transitionDelay=i*D+'ms';c.in.style.transitionDelay=(i*D+200)+'ms';c.flyT=now+i*D+450});
   requestAnimationFrame(render);
   snd('deal',order.length);
-  setTimeout(()=>{order.forEach(id=>{cards[id].el.style.transitionDelay='';cards[id].in.style.transitionDelay=''});busy=false;hud();paint()},order.length*D+550);
+  setTimeout(()=>{order.forEach(id=>{cards[id].el.style.transitionDelay='';cards[id].in.style.transitionDelay=''});busy=false;hud();paint();if(redo){redo=false;newGame()}},order.length*D+550);
   hud();save();
 }
 function restore(g){
@@ -773,7 +829,21 @@ function stopFX(){
 }
 
 /* ---------- Lösbarkeit prüfen (Löser in solver.js, läuft als Web Worker) ---------- */
-let solver=null,ckId=0,ckRun=false;
+let solver=null,ckId=0,askId=0,pend=null;
+/* Anfrage an den Löser; eine neue Anfrage bricht die laufende ab (die liefert dann null) */
+function ask(msg){
+  return new Promise(res=>{
+    if(pend){pend(null);if(solver){solver.terminate();solver=null}}
+    const id=++askId,fin=r=>{if(id===askId){pend=null;res(r)}};
+    pend=res;
+    const o=msg.opts||{},fallback=()=>loadSolverScript().then(()=>setTimeout(()=>{if(id===askId)fin(self.KlondikeSolver.run({...msg,opts:{...o,maxMs:Math.min(o.maxMs||3000,3000),limit:120000,liteLimit:80000}}))},60)).catch(()=>fin({result:'unknown'}));
+    if(solver===null){try{solver=new Worker('solver.js')}catch{solver=false}}
+    if(!solver){fallback();return}
+    solver.onmessage=e=>{if(e.data.id===id)fin(e.data)};
+    solver.onerror=e=>{e.preventDefault&&e.preventDefault();solver=false;if(id===askId)fallback()};
+    solver.postMessage({...msg,id});
+  });
+}
 function gameForSolver(){
   const f=[0,0,0,0];
   for(let i=0;i<4;i++){const a=P['f'+i];if(a.length)f[cards[a[0]].s]=a.length}
@@ -801,19 +871,15 @@ function showCheck(r){
   if(r!=='busy')snd(r==='win'?'hint':'no');
   openM('mCk');
 }
-function checkSolvable(){
+async function checkSolvable(){
   if(busy||st.won)return;
-  const id=++ckId,game=gameForSolver();
+  const key=posKey(),known=plan&&plan.has(key),id=++ckId;
+  if(known){showCheck('win');return}
   showCheck('busy');
-  const done=r=>{if(id!==ckId||!$('mCk').classList.contains('show'))return;ckRun=false;showCheck(r&&r.result||'unknown')};
-  const fallback=()=>loadSolverScript().then(()=>setTimeout(()=>done(self.KlondikeSolver.solve(game,{maxMs:3000,limit:120000,liteLimit:80000})),60)).catch(()=>done(null));
-  if(ckRun&&solver){solver.terminate();solver=null}
-  if(solver===null){try{solver=new Worker('solver.js')}catch{solver=false}}
-  if(!solver){fallback();return}
-  ckRun=true;
-  solver.onmessage=e=>{if(e.data.id===id)done(e.data)};
-  solver.onerror=e=>{e.preventDefault&&e.preventDefault();solver=false;ckRun=false;if(id===ckId)fallback()};
-  solver.postMessage({id,game,opts:{maxMs:8000}});
+  const r=await ask({game:gameForSolver(),opts:{maxMs:8000}});
+  if(!r||id!==ckId)return;
+  if(r.steps)setPlan(r);
+  showCheck(r.result);
 }
 
 /* ---------- UI ---------- */
@@ -828,12 +894,15 @@ function setLang(l){
   LANG=I18N[l]?l:'de';document.documentElement.lang=LANG;document.title=t('title');
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-ia]').forEach(e=>{e.title=t(e.dataset.ia);e.setAttribute('aria-label',t(e.dataset.ia))});
-  for(const c of cards){c.el.querySelector('.fc').innerHTML=faceSVG(c);c.el.setAttribute('aria-label',cardName(c))}
-  imgCache=null;
+  redraw();for(const c of cards)c.el.setAttribute('aria-label',cardName(c));
   if($('mOpt').classList.contains('show'))statGrid();
 }
+function redraw(){for(const c of cards)c.el.querySelector('.fc').innerHTML=faceSVG(c);imgCache=null}
 function applyBack(){document.documentElement.style.setProperty('--bk',BACKS[opt.back]||BACKS[0])}
 
+/* Noch kein Zug gemacht: gleich passend neu austeilen, sonst gilt es ab dem nächsten Spiel */
+function redeal(){if(st.started||st.won)toast(t('nextGame'));else if(!busy)newGame();else redo=true}
+let redo=false;
 function init(){
   $('defs').innerHTML=DEFS;
   opt=Object.assign(opt,LS.get('solitaer.opt')||{});
@@ -855,12 +924,14 @@ function init(){
   $('optClose').onclick=closeM;
   $('stReset').onclick=()=>{stats={played:st.started&&!st.won?1:0,wins:0,bestTime:0,bestScore:0};LS.set('solitaer.stats',stats);statGrid();toast(t('statsGone'))};
   $('cfNo').onclick=closeM;$('cfYes').onclick=()=>{closeM();newGame()};
-  $('wNew').onclick=newGame;$('wLook').onclick=()=>{$('win').classList.remove('show');$('dimW').classList.remove('show')};
+  $('wNew').onclick=()=>newGame();$('wLook').onclick=()=>{$('win').classList.remove('show');$('dimW').classList.remove('show')};
   $('rotOk').onclick=()=>{document.body.classList.add('pok')};
   document.querySelectorAll('.modal').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m)closeM()}));
   document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const g=s.dataset.g,v=b.dataset.v;
-    if(g==='draw'){opt.draw=+v;if(!st.started&&!st.won){st.draw=opt.draw;render();save()}else toast(t('nextGame'))}
+    if(g==='draw'){opt.draw=+v;redeal()}
+    if(g==='solv'){opt.solv=+v;redeal()}
+    if(g==='big'){opt.big=+v;redraw();geom();render()}
     if(g==='back'){opt.back=+v;applyBack()}
     if(g==='lang'){opt.lang=v;setLang(v)}
     if(g==='sound'){opt.sound=v==='1';audio();snd('ding',0)}
@@ -885,16 +956,18 @@ function init(){
     requestAnimationFrame(()=>requestAnimationFrame(()=>T.classList.remove('noanim')));
   }).observe(T);
   addEventListener('resize',()=>{if(fxOn||celeb)sizeFX()});
-  setInterval(()=>{if(st.started&&!st.won&&!document.hidden){st.time++;hud();if(st.time%5===0)save()}},1000);
+  /* Die Uhr steht, solange ein Fenster offen ist oder der Hinweis zum Drehen das Spiel verdeckt */
+  const paused=()=>document.hidden||!!document.querySelector('.modal.show')||getComputedStyle($('rot')).display!=='none';
+  setInterval(()=>{if(st.started&&!st.won&&!paused()){st.time++;hud();if(st.time%5===0)save()}},1000);
   sizeFX();setLang(LANG);
 }
 function start(d){
   init();
   let g=d&&d.g;
   if(!g)g=LS.get('solitaer.game');
-  if(!restore(g))newGame();
+  if(!restore(g))newGame();else if(st.started)maybeAuto();
 }
-window.claude?.hot?.snapshot?.(()=>({g:ser()}));
+window.claude?.hot?.snapshot?.(()=>({g:dealing?null:ser()}));
 const hot=window.claude?.hot;
 hot&&hot.ready?hot.ready(start):start(hot?.data??{});
 }
