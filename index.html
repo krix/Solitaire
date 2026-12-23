@@ -48,6 +48,11 @@ button{font:inherit;color:inherit}
 .btn:disabled{opacity:.3;cursor:default}
 .btn .lb{font-size:14px}
 @media(max-width:1080px){.btn .lb{display:none}}
+#bInst{margin-right:6px;background:linear-gradient(#f5d77f,#d6a23d);color:#2a1a05;font-weight:600;border-radius:99px;padding:0 14px}
+#bInst:hover{background:linear-gradient(#fbe298,#dfae4b)}
+#bInst .lb{display:inline;white-space:nowrap}
+.btn[hidden]{display:none}
+@media(max-width:800px){#bInst .lb{display:none}#bInst{padding:0 10px}}
 @media(max-width:600px){#brand span{display:none}}
 @media(max-height:440px){:root{--bar:44px}.stat b{font-size:16px}}
 </style>
@@ -59,6 +64,7 @@ button{font:inherit;color:inherit}
     <div class="stat"><b id="sc">0</b><span data-i="score">Punkte</span></div>
   </div>
   <div class="btns">
+    <button class="btn" id="bInst" data-ia="install" title="App installieren" aria-label="App installieren" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="lb" data-i="install">App installieren</span></button>
     <button class="btn" id="bNew" data-ia="newK" title="Neues Spiel (N)" aria-label="Neues Spiel"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="11" height="14" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v12"/></svg><span class="lb" data-i="new">Neues Spiel</span></button>
     <button class="btn" id="bUndo" data-ia="undoK" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="lb" data-i="undo">Rückgängig</span></button>
     <button class="btn" id="bHint" data-ia="hintK" title="Tipp (H)" aria-label="Tipp"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="lb" data-i="hint">Tipp</span></button>
@@ -214,6 +220,14 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<div class="modal" id="mInst" role="dialog" data-ia="install" aria-label="App installieren">
+  <div class="pn">
+    <h3 data-i="install">App installieren</h3>
+    <p id="inP" style="margin:0 auto 20px;max-width:44ch;font-size:16px;line-height:1.5"></p>
+    <div class="acts"><button class="cta" id="inOk" data-i="done">Fertig</button></div>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 
 <div id="rot">
@@ -237,7 +251,7 @@ const I18N={
   stats:'Statistik',reset:'Statistik löschen',done:'Fertig',newQ:'Neues Spiel?',newTxt:'Das laufende Spiel wird aufgegeben und neu gemischt.',keep:'Weiterspielen',shuffle:'Neu mischen',
   rotH:'Bitte quer halten',rotP:'Solitär ist fürs Querformat gestaltet.',rotOk:'Trotzdem hochkant spielen',
   played:'Gespielt',wins:'Gewonnen',rate:'Quote',best:'Bestzeit',noMoves:'Keine Züge mehr – Rückgängig oder neu mischen.',auto:'Alles aufgedeckt – wird automatisch abgelegt …',
-  nextGame:'Gilt ab dem nächsten Spiel',solv:'Nur lösbare Spiele',big:'Große Kartenwerte',yes:'Ja',no:'Nein',dealing:'Suche ein lösbares Spiel …',noDeal:'Kein geprüftes Spiel gefunden – zufällig gemischt.',hintLost:'Nicht mehr zu schaffen – nimm Züge zurück.',hintMaybe:'Kein sicherer Weg gefunden – das ist nur ein möglicher Zug.',statsGone:'Statistik gelöscht',noFs:'Vollbild ist hier nicht verfügbar',
+  nextGame:'Gilt ab dem nächsten Spiel',solv:'Nur lösbare Spiele',big:'Große Kartenwerte',yes:'Ja',no:'Nein',dealing:'Suche ein lösbares Spiel …',noDeal:'Kein geprüftes Spiel gefunden – zufällig gemischt.',hintLost:'Nicht mehr zu schaffen – nimm Züge zurück.',hintMaybe:'Kein sicherer Weg gefunden – das ist nur ein möglicher Zug.',statsGone:'Statistik gelöscht',noFs:'Vollbild ist hier nicht verfügbar',install:'App installieren',instOk:'App ist installiert',instIos:'Tippe im Browser auf das Teilen-Symbol (Quadrat mit Pfeil nach oben) und dann auf „Zum Home-Bildschirm“. Danach startest du Solitär wie jede andere App.',instMenu:'Öffne das Menü deines Browsers (meist drei Punkte) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. Danach startest du Solitär wie jede andere App.',
   sub:['','Geschafft – alle 52 Karten abgelegt.','Stark gespielt – alle 52 Karten abgelegt.','Meisterhaft – alle 52 Karten abgelegt.'],
   recBoth:'Neue Bestzeit und neuer Punkterekord',recT:'Neue Bestzeit',recS:'Neuer Punkterekord',
   RK:['','A','2','3','4','5','6','7','8','9','10','B','D','K'],RL:['','Ass','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun','Zehn','Bube','Dame','König'],SN:['Pik','Herz','Karo','Kreuz'],
@@ -247,7 +261,7 @@ const I18N={
   stats:'Statistics',reset:'Reset statistics',done:'Done',newQ:'New game?',newTxt:'The current game will be abandoned and the cards reshuffled.',keep:'Keep playing',shuffle:'Shuffle',
   rotH:'Please turn your device',rotP:'Solitaire is designed for landscape.',rotOk:'Play in portrait anyway',
   played:'Played',wins:'Won',rate:'Win rate',best:'Best time',noMoves:'No moves left – undo or start a new game.',auto:'All cards revealed – finishing automatically …',
-  nextGame:'Applies from the next game',solv:'Winnable games only',big:'Large card values',yes:'Yes',no:'No',dealing:'Finding a winnable game …',noDeal:'No verified deal found – shuffled at random.',hintLost:'No longer winnable – take back some moves.',hintMaybe:'No sure way found – this is just a possible move.',statsGone:'Statistics reset',noFs:'Fullscreen is not available here',
+  nextGame:'Applies from the next game',solv:'Winnable games only',big:'Large card values',yes:'Yes',no:'No',dealing:'Finding a winnable game …',noDeal:'No verified deal found – shuffled at random.',hintLost:'No longer winnable – take back some moves.',hintMaybe:'No sure way found – this is just a possible move.',statsGone:'Statistics reset',noFs:'Fullscreen is not available here',install:'Install app',instOk:'App installed',instIos:'Tap the Share icon in your browser (a square with an arrow pointing up), then “Add to Home Screen”. After that, Solitaire starts like any other app.',instMenu:'Open your browser’s menu (usually three dots) and choose “Install app” or “Add to Home screen”. After that, Solitaire starts like any other app.',
   sub:['','Done – all 52 cards played.','Well played – all 52 cards played.','Masterful – all 52 cards played.'],
   recBoth:'New best time and new high score',recT:'New best time',recS:'New high score',
   RK:['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],RL:['','Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'],SN:['Spades','Hearts','Diamonds','Clubs'],
@@ -598,7 +612,7 @@ async function newGame(){
     hud();
     const tm=setTimeout(()=>toast(t('dealing')),500),r=await ask({kind:'deal',draw:opt.draw,opts:{maxMs:8000}});
     clearTimeout(tm);dealing=false;
-    if(r&&r.ids){ids=r.ids;setPlan(r)}else toast(t('noDeal'));
+    if(r&&r.ids){ids=r.ids;setPlan(r);$('toast').classList.remove('show')}else toast(t('noDeal'));
   }
   if(!ids){
     ids=[...Array(52).keys()];
@@ -900,6 +914,27 @@ function setLang(l){
 function redraw(){for(const c of cards)c.el.querySelector('.fc').innerHTML=faceSVG(c);imgCache=null}
 function applyBack(){document.documentElement.style.setProperty('--bk',BACKS[opt.back]||BACKS[0])}
 
+/* ---------- App installieren ----------
+   Chrome, Edge und Samsung Internet melden per beforeinstallprompt, dass sie installieren können; dann
+   öffnet der Knopf deren Dialog. iPhone, iPad und Android ohne diese Meldung bekommen eine kurze Anleitung.
+   Unsichtbar ist er in der installierten App, in eingebetteten Vorschauen und wo Installieren nicht geht. */
+function initInstall(){
+  const b=$('bInst'),ua=navigator.userAgent;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const app=navigator.standalone===true||['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches);
+  let framed=true;try{framed=window.top!==window}catch{}
+  if(app||framed||!window.isSecureContext)return;
+  let prompt=null;
+  b.hidden=!((ios||android)&&!LS.get('solitaer.installed'));
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;LS.set('solitaer.installed',false);b.hidden=false});
+  addEventListener('appinstalled',()=>{prompt=null;LS.set('solitaer.installed',true);b.hidden=true;toast(t('instOk'))});
+  b.onclick=async()=>{
+    if(!prompt){$('inP').textContent=t(ios?'instIos':'instMenu');openM('mInst');return}
+    const p=prompt;prompt=null; /* jede Meldung gilt nur für einen Dialog */
+    try{await p.prompt();const c=await p.userChoice;if(c&&c.outcome==='accepted')b.hidden=true;else if(!ios&&!android)b.hidden=true}catch{}
+  };
+  $('inOk').onclick=closeM;
+}
 /* Noch kein Zug gemacht: gleich passend neu austeilen, sonst gilt es ab dem nächsten Spiel */
 function redeal(){if(st.started||st.won)toast(t('nextGame'));else if(!busy)newGame();else redo=true}
 let redo=false;
@@ -939,6 +974,7 @@ function init(){
     if(g==='sound'){opt.sound=v==='1';audio();snd('ding',0)}
     LS.set('solitaer.opt',opt);syncSeg();
   }));
+  initInstall();
   const fs=$('bFs');
   if(!document.fullscreenEnabled)fs.hidden=true;
   fs.onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch{}}else await document.exitFullscreen()}catch{toast(t('noFs'))}};

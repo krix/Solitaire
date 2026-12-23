@@ -19,7 +19,9 @@ Punkte wie im klassischen Windows-Solitär: Ablage → Spalte +5, auf die Ablage
 
 ## Installieren
 
-Die App muss über **HTTPS** ausgeliefert werden, damit der Service Worker läuft, zum Beispiel über GitHub Pages:
+Das Spiel ist unter <https://krix.github.io/Solitaire/> online. Dort zeigt die Leiste den Knopf **App installieren**, solange die App noch nicht installiert ist. Wo der Browser keinen eigenen Installationsdialog anbietet (z. B. iPhone und iPad), erklärt der Knopf die nötigen Schritte.
+
+Selbst bereitstellen: Die App muss über **HTTPS** ausgeliefert werden, damit der Service Worker läuft, zum Beispiel über GitHub Pages:
 
 1. Im Repository **Settings → Pages** öffnen.
 2. Unter *Build and deployment* „Deploy from a branch“ wählen, Branch `main`, Ordner `/ (root)`, speichern.
